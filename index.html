@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary, Vini</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Serif elegan) & Plus Jakarta Sans (Sans-serif modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F1',
+            sand: '#F3ECE3',
+            blush: '#EBD3CF',
+            rose: '#C98A82',
+            terracotta: '#B56E61',
+            gold: '#C49A6C',
+            espresso: '#3B2F2F',
+            muted: '#6E5E5E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Efek dasar & tekstur kertas lembut */
+    body {
+      background-color: #FAF6F1;
+      color: #3B2F2F;
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(201, 138, 130, 0.24) 0%, transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(196, 154, 108, 0.22) 0%, transparent 32%),
+        radial-gradient(circle at 82% 72%, rgba(181, 110, 97, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 18% 84%, rgba(235, 211, 207, 0.55) 0%, transparent 42%),
+        repeating-linear-gradient(45deg,
+          rgba(196, 154, 108, 0.035) 0px,
+          rgba(196, 154, 108, 0.035) 1px,
+          transparent 1px,
+          transparent 28px);
+    }
+    
+
+    /* Animasi mengambang halus */
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Animasi fade-in saat scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efek Flip Card 3D untuk "Alasan Bersyukur" */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Animasi Partikel Hati & Confetti */
+    .confetti-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fallAndDrift linear forwards;
+    }
+
+    @keyframes fallAndDrift {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8) rotate(0deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--drift-x), var(--fall-y)) scale(1.2) rotate(var(--rot));
+      }
+    }
+
+    /* Efek amplop lembut */
+    .envelope-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -15px rgba(181, 110, 97, 0.25);
+    }
+
+    /* Modal animasi */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      transform: scale(0.92) translateY(16px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Framing foto timeline (Portrait Mode 3:4) */
+    .timeline-photo-frame {
+      overflow: hidden;
+      border-radius: 16px;
+      background-color: #faf3ef;
+      border: 2px solid #EBD3CF;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 3 / 4;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 10px 25px -10px rgba(181, 110, 97, 0.2);
+    }
+
+    .timeline-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .timeline-photo-frame:hover img {
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-blush selection:text-espresso">
+
+<div aria-hidden="true" class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="w-full h-full opacity-[0.06]" style="background-image: radial-gradient(#B56E61 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="animate-float absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blush/40 blur-3xl"></div>
+    <div class="animate-float absolute top-1/3 -right-28 w-96 h-96 rounded-full bg-gold/20 blur-3xl" style="animation-delay: 2s;"></div>
+    <div class="animate-float absolute -bottom-28 left-1/4 w-80 h-80 rounded-full bg-rose/20 blur-3xl" style="animation-delay: 4s;"></div>
+  </div>
+  
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <header
+    class="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center overflow-hidden">
+    <!-- Dekorasi latar lembut -->
+    <div class="absolute top-12 left-8 sm:left-20 text-rose/25 animate-float select-none pointer-events-none"
+      style="animation-delay: 0s;">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </div>
+    <div class="absolute bottom-20 right-8 sm:right-24 text-gold/25 animate-float select-none pointer-events-none"
+      style="animation-delay: 2s;">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z" />
+      </svg>
+    </div>
+
+    <div class="max-w-2xl mx-auto relative z-10">
+      <!-- Badge kecil -->
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-blush text-terracotta text-xs sm:text-sm font-medium tracking-wide mb-8 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"></span>
+        <span>Untuk <span class="js-partner-name font-semibold">Vini</span> yang Jauh di Sana</span>
+      </div>
+
+      <!-- Judul Utama -->
+      <h1
+        class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold text-espresso leading-[1.1] tracking-tight mb-6">
+        Happy Anniversary,<br />
+        <span class="italic text-terracotta js-partner-name">Vini</span>
+      </h1>
+
+      <p class="text-muted text-base sm:text-lg leading-relaxed max-w-lg mx-auto mb-10 font-light">
+        Meski saat ini kita masih dipisahkan oleh jarak dan layar, terima kasih sudah tetap menjadi tempat pulang paling
+        hangat sejak 2019 hingga hari ini.
+      </p>
+
+      <!-- Ilustrasi Jarak LDR (Dua Titik Terhubung) -->
+      <div class="flex items-center justify-center gap-3 sm:gap-5 max-w-xs mx-auto mb-10 text-xs text-muted">
+        <div class="flex flex-col items-center gap-1">
+          <div class="w-3 h-3 rounded-full bg-terracotta ring-4 ring-blush"></div>
+          <span class="font-medium js-sender-city">Iqbal</span>
+        </div>
+        <div class="flex-1 h-[1.5px] border-t-2 border-dashed border-gold/60 relative flex items-center justify-center">
+          <span class="bg-cream px-2 text-terracotta text-sm">♥</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="w-3 h-3 rounded-full bg-gold ring-4 ring-gold/20"></div>
+          <span class="font-medium js-partner-city">Vini</span>
+        </div>
+      </div>
+
+      <!-- Tombol Utama -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="btn-surprise"
+          class="group relative inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-terracotta text-white font-medium text-sm sm:text-base shadow-lg shadow-terracotta/25 hover:bg-espresso transition-all duration-300 active:scale-95">
+          <span>Buka Kejutan</span>
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:scale-125" viewBox="0 0 24 24"
+            fill="currentColor">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+        <a href="#counter-section"
+          class="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white/70 hover:bg-white text-espresso border border-blush font-medium text-sm transition-all duration-300">
+          Lihat Cerita Kita
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-8 space-y-24 sm:space-y-32 pb-28">
+
+    <!-- ==================== 2. LIVE ANNIVERSARY COUNTER ==================== -->
+    <section id="counter-section" class="reveal">
+      <div
+        class="bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-10 md:p-12 border border-blush/80 shadow-xl shadow-rose/5 text-center relative overflow-hidden">
+        <!-- Aksen sudut -->
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6"></div>
+
+        <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-gold font-semibold mb-2">Menghitung Waktu Bersama
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-3">
+          Sudah Sejauh Ini Kita Berjalan
+        </h2>
+        <p class="text-sm text-muted mb-8">
+          Sejak <span id="display-start-date" class="font-medium text-terracotta">2019</span>
+        </p>
+
+        <!-- Grid Angka Live -->
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4 max-w-3xl mx-auto mb-8">
+          <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-blush/60">
+            <div id="cnt-years" class="font-serif text-3xl sm:text-4xl font-bold text-terracotta">0</div>
+            <div class="text-[11px] sm:text-xs text-muted uppercase tracking-wider mt-1">Tahun</div>
+          </div>
+          <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-blush/60">
+            <div id="cnt-months" class="font-serif text-3xl sm:text-4xl font-bold text-terracotta">0</div>
+            <div class="text-[11px] sm:text-xs text-muted uppercase tracking-wider mt-1">Bulan</div>
+          </div>
+          <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-blush/60">
+            <div id="cnt-days" class="font-serif text-3xl sm:text-4xl font-bold text-terracotta">0</div>
+            <div class="text-[11px] sm:text-xs text-muted uppercase tracking-wider mt-1">Hari</div>
+          </div>
+          <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-blush/60">
+            <div id="cnt-hours" class="font-serif text-3xl sm:text-4xl font-bold text-espresso">00</div>
+            <div class="text-[11px] sm:text-xs text-muted uppercase tracking-wider mt-1">Jam</div>
+          </div>
+          <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-blush/60">
+            <div id="cnt-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-espresso">00</div>
+            <div class="text-[11px] sm:text-xs text-muted uppercase tracking-wider mt-1">Menit</div>
+          </div>
+          <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-blush/60">
+            <div id="cnt-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-gold">00</div>
+            <div class="text-[11px] sm:text-xs text-muted uppercase tracking-wider mt-1">Detik</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ⬇️ TEMPELKAN KODE LAGU DI SINI ⬇️ -->
+    <section class="reveal max-w-xl mx-auto">
+      <div class="bg-white/90 rounded-2xl p-5 border border-blush shadow-sm text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">Lagu Kita</p>
+
+        <!-- Pilih SALAH SATU: Spotify Embed ATAU Audio MP3 lokal -->
+        <audio id="bg-music" controls loop preload="metadata" class="w-full">
+          <source src="surat-cinta-untuk-starla.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </section>
+    <!-- ⬆️ SAMPAI SINI ⬆️ -->
+
+    <!-- ==================== 3. PERJALANAN KITA (TIMELINE 2018 - 2026) ==================== -->
+    <section id="timeline-section" class="reveal">
+      <div class="text-center mb-12">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-gold font-semibold mb-2">2018 — 2026</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso">Perjalanan Kita</h2>
+        <p class="text-muted text-sm sm:text-base mt-3 max-w-md mx-auto">
+          Dari pertama kali ketemu saat masuk kuliah hingga hari ini, setiap tahunnya punya cerita yang selalu aku
+          syukuri.
+        </p>
+      </div>
+
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Garis tengah vertikal (Desktop) / kiri (Mobile) -->
+        <div
+          class="absolute left-5 md:left-1/2 top-2 bottom-2 w-[1.5px] bg-gradient-to-b from-blush via-gold/50 to-blush md:-translate-x-1/2">
+        </div>
+
+        <div id="timeline-container" class="space-y-10 sm:space-y-14">
+          <!-- Dirender secara otomatis via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. OPEN WHEN... (AMPLOP DIGITAL) ==================== -->
+    <section id="open-when-section" class="reveal">
+      <div class="text-center mb-12">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-gold font-semibold mb-2">Amplop Virtual</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso">Open When...</h2>
+        <p class="text-muted text-sm sm:text-base mt-3 max-w-md mx-auto">
+          Ketuk salah satu amplop di bawah ini kapan pun kamu membutuhkannya.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Amplop 1 -->
+        <button onclick="openLetter(0)"
+          class="envelope-card text-left bg-white/90 rounded-2xl p-6 border border-blush shadow-sm flex flex-col justify-between min-h-[190px] relative overflow-hidden group">
+          <div
+            class="absolute top-0 right-0 w-20 h-20 bg-blush/30 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-11 h-11 rounded-xl bg-cream border border-blush flex items-center justify-center text-terracotta mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-gold font-semibold mb-1">Amplop 01</p>
+            <h3 class="font-serif text-2xl font-semibold text-espresso leading-snug">Buka saat kangen</h3>
+          </div>
+        </button>
+
+        <!-- Amplop 2 -->
+        <button onclick="openLetter(1)"
+          class="envelope-card text-left bg-white/90 rounded-2xl p-6 border border-blush shadow-sm flex flex-col justify-between min-h-[190px] relative overflow-hidden group">
+          <div
+            class="absolute top-0 right-0 w-20 h-20 bg-gold/15 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-11 h-11 rounded-xl bg-cream border border-blush flex items-center justify-center text-gold mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-gold font-semibold mb-1">Amplop 02</p>
+            <h3 class="font-serif text-2xl font-semibold text-espresso leading-snug">Buka saat lagi capek</h3>
+          </div>
+        </button>
+
+        <!-- Amplop 3 -->
+        <button onclick="openLetter(2)"
+          class="envelope-card text-left bg-white/90 rounded-2xl p-6 border border-blush shadow-sm flex flex-col justify-between min-h-[190px] relative overflow-hidden group">
+          <div
+            class="absolute top-0 right-0 w-20 h-20 bg-rose/20 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-11 h-11 rounded-xl bg-cream border border-blush flex items-center justify-center text-terracotta mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-gold font-semibold mb-1">Amplop 03</p>
+            <h3 class="font-serif text-2xl font-semibold text-espresso leading-snug">Buka saat butuh diingatkan</h3>
+          </div>
+        </button>
+
+        <!-- Amplop 4 (Spesial) -->
+        <button onclick="openLetter(3)"
+          class="envelope-card text-left bg-gradient-to-br from-terracotta to-rose text-white rounded-2xl p-6 border border-terracotta shadow-md shadow-terracotta/20 flex flex-col justify-between min-h-[190px] relative overflow-hidden group">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-bl-full -mr-5 -mt-5 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white mb-5">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-white/80 font-semibold mb-1">Amplop Spesial</p>
+            <h3 class="font-serif text-2xl font-semibold leading-snug">Buka hari ini (Anniversary)</h3>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ALASAN BERSYUKUR & VOUCHER KENCAN ==================== -->
+    <section id="reasons-section" class="reveal space-y-16">
+      <div>
+        <div class="text-center mb-10">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-gold font-semibold mb-2">Hal-Hal Kecil</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso">Alasan Aku Bersyukur Punya Kamu</h2>
+          <p class="text-muted text-sm mt-3">Ketuk kartu di bawah ini untuk membukanya.</p>
+        </div>
+
+        <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Kartu Flip dirender via JS -->
+        </div>
+      </div>
+
+      <!-- Kartu Voucher Kencan LDR -->
+      <div class="max-w-2xl mx-auto">
+        <div
+          class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-dashed border-gold/60 shadow-lg shadow-gold/5 relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <div
+                class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+                <span>🎟️</span> Special LDR Pass
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Voucher Kencan Spesial</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Berlaku untuk <strong class="text-espresso">1x makan favoritmu, nonton/jalan bareng sepuasnya</strong>
+                saat nanti kita bertemu.
+              </p>
+              <p class="text-xs text-muted/80 pt-1">Tanpa tanggal kedaluwarsa • Ditraktir penuh oleh <span
+                  class="js-sender-name font-medium">Iqbal</span></p>
+            </div>
+            <div class="flex-shrink-0">
+              <button id="btn-claim-voucher" onclick="claimVoucher()"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-espresso text-cream hover:bg-terracotta text-sm font-medium transition-all duration-300 active:scale-95 whitespace-nowrap shadow-md">
+                Klaim Voucher
+              </button>
+            </div>
+          </div>
+          <!-- Notifikasi setelah klaim -->
+          <div id="voucher-claimed-msg"
+            class="hidden mt-5 pt-4 border-t border-blush text-center text-sm text-terracotta font-medium">
+            ✨ Voucher berhasil diklaim! Screenshot halaman ini dan tagih saat kita ketemu nanti ya.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SURAT UTAMA ANNIVERSARY ==================== -->
+    <section id="letter-section" class="reveal">
+      <div
+        class="max-w-3xl mx-auto bg-white/95 rounded-3xl p-8 sm:p-12 md:p-16 border border-blush shadow-xl shadow-rose/10 relative">
+        <!-- Ikon kutipan/bunga -->
+        <div class="text-center mb-8">
+          <span class="inline-block text-terracotta text-2xl mb-2">❦</span>
+          <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Surat Untukmu</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2">Terima Kasih Sudah Bertahan</h2>
+        </div>
+
+        <div class="space-y-5 text-espresso/85 text-base sm:text-[17px] leading-[1.85] font-light">
+          <p>Hai <span class="js-partner-name font-medium text-espresso">Vini</span>,</p>
+          <p>
+            Tidak terasa sudah sejauh ini kita berjalan—dari pertama kali ketemu saat masuk kuliah tahun 2018, lalu
+            obrolan curhat di 2019 yang malah jadi awal cerita kita berdua, sampai akhirnya kita wisuda bareng dan
+            sekarang masih saling menguatkan meski terpisah jarak.
+          </p>
+          <p>
+            Menjalani hubungan jarak jauh memang tidak selalu mudah. Ada banyak hari di mana kita cuma bisa mengandalkan
+            sinyal, layar HP, dan suara di ujung telepon. Namun di tengah semua keterbatasan itu, terima kasih karena
+            kamu tetap memilihku setiap hari.
+          </p>
+          <p>
+            Selamat hari jadi, sayang. Semoga kita selalu diberi kesehatan, kelapangan hati, dan waktu yang tepat untuk
+            segera menghapus jarak ini. Aku tidak sabar membuat lebih banyak kenangan di kota yang sama denganmu nanti.
+          </p>
+          <p>
+            Meski sekarang kita masih berstatus pacaran dan harus saling menahan rindu dari kejauhan, aku punya satu doa
+            paling tulus: semoga di tahun 2027 nanti, kita bisa segera melangkah ke jenjang yang lebih serius, menjadi
+            suami istri, dan menikah.
+          </p>
+          <div class="pt-6">
+            <p class="text-muted text-sm italic">Selalu merindukanmu,</p>
+            <p class="font-serif text-3xl font-semibold text-terracotta mt-1 js-sender-name">Iqbal</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 px-4 border-t border-blush/60 text-xs text-muted">
+    <p>Dibuat dengan penuh cinta oleh <span class="js-sender-name">Iqbal</span> untuk <span
+        class="js-partner-name">Vini</span> ♥</p>
+  </footer>
+
+  <!-- Tombol Floating "Edit Teks & Tanggal" di pojok kanan bawah -->
+  <button onclick="openEditModal()" title="Sesuaikan Nama & Tanggal"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-espresso/90 hover:bg-terracotta text-cream text-xs font-medium shadow-lg backdrop-blur-sm transition-all duration-300 active:scale-95">
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+    </svg>
+    <span></span>
+  </button>
+
+  <!-- ==================== MODAL: SURAT OPEN WHEN ==================== -->
+  <div id="letter-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-5 bg-espresso/50 backdrop-blur-sm"
+    onclick="closeLetterModal(event)">
+    <div class="modal-content bg-cream rounded-3xl max-w-lg w-full p-7 sm:p-9 border border-blush shadow-2xl relative"
+      onclick="event.stopPropagation()">
+      <button onclick="closeLetterModal()"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-sand hover:bg-blush flex items-center justify-center text-espresso transition-colors"
+        aria-label="Tutup">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p id="modal-label" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-1"></p>
+      <h3 id="modal-title" class="font-serif text-3xl font-semibold text-espresso mb-5 pr-8"></h3>
+      <div id="modal-body" class="text-espresso/85 text-sm sm:text-base leading-relaxed space-y-4 font-light"></div>
+
+      <div class="mt-7 pt-5 border-t border-blush/80 flex items-center justify-between">
+        <span class="font-serif italic text-terracotta text-lg">Peluk jauh, <span
+            class="js-sender-name">Iqbal</span></span>
+        <button onclick="closeLetterModal()"
+          class="px-5 py-2 rounded-full bg-terracotta text-white text-xs font-medium hover:bg-espresso transition-colors">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EDIT DATA (NAMA & TANGGAL) ==================== -->
+  <div id="edit-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-5 bg-espresso/50 backdrop-blur-sm"
+    onclick="closeEditModal(event)">
+    <div class="modal-content bg-cream rounded-3xl max-w-md w-full p-7 border border-blush shadow-2xl relative"
+      onclick="event.stopPropagation()">
+      <button onclick="closeEditModal()"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-sand hover:bg-blush flex items-center justify-center text-espresso transition-colors"
+        aria-label="Tutup">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="font-serif text-2xl font-semibold text-espresso mb-1">Sesuaikan</h3>
+      <p class="text-xs text-muted mb-5">Perubahan langsung tersimpan di browser ini.</p>
+
+      <form id="edit-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-1">Nama / Panggilan Pasangan</label>
+          <input type="text" id="input-partner-name"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush text-sm focus:outline-none focus:border-terracotta"
+            placeholder="Vini" required />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-1">Namamu (Pengirim)</label>
+          <input type="text" id="input-sender-name"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush text-sm focus:outline-none focus:border-terracotta"
+            placeholder="Iqbal" required />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-espresso mb-1">Kota Kamu</label>
+            <input type="text" id="input-sender-city"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush text-sm focus:outline-none focus:border-terracotta"
+              placeholder="Iqbal" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-espresso mb-1">Kota Pasangan</label>
+            <input type="text" id="input-partner-city"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush text-sm focus:outline-none focus:border-terracotta"
+              placeholder="Vini" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-1">Tanggal Jadian</label>
+          <input type="date" id="input-start-date"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush text-sm focus:outline-none focus:border-terracotta"
+            required />
+        </div>
+
+        <div class="pt-2 flex gap-3">
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-full bg-terracotta text-white text-sm font-medium hover:bg-espresso transition-colors">
+            Simpan Perubahan
+          </button>
+          <button type="button" onclick="closeEditModal()"
+            class="px-5 py-2.5 rounded-full bg-sand text-espresso text-sm font-medium hover:bg-blush transition-colors">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Konfigurasi default (disimpan ke localStorage saat pengguna mengedit)
+    const defaultConfig = {
+      partnerName: 'Sayang',
+      senderName: 'Iqbal',
+      senderCity: 'Iqbal',
+      partnerCity: 'Vini',
+      startDate: '2019-01-01' // Format YYYY-MM-DD (bisa disesuaikan lewat tombol Edit Data)
+    };
+
+    let config = loadConfig();
+
+    // Data Timeline Perjalanan Kita (Lengkap 9 Item: 2018 - 2026) — urutan foto exact 2019.jpg s.d. 2026.jpg
+    const timelineItems = [
+      {
+        date: '2018 — Awal Cerita',
+        title: 'Pertama Kali Ketemu',
+        desc: 'Awal cerita kita, pertama kali ketemu saat masuk kuliah.',
+        image: null,
+        icon: 'cap'
+      },
+      {
+        date: '2019 — Hari Pertama Kita',
+        title: 'Berawal dari Curhat',
+        desc: 'Awalnya cuma curhat-curhat biasa, eh malah jadian.',
+        image: '2019.jpg'
+      },
+      {
+        date: '2020 — Makin Dekat',
+        title: 'Tahun Pertama Bersama',
+        desc: 'Kenangan manis di tahun pertama bersama, selalu jadi favorit.',
+        image: '2020.jpg'
+      },
+      {
+        date: '2021 — Terus Melangkah',
+        title: 'Saling Menemani',
+        desc: 'Tetap saling menemani dan menjelajah banyak cerita bareng.',
+        image: '2021.jpg'
+      },
+      {
+        date: '2022 — Tumbuh Bersama',
+        title: 'Makin Dewasa Bersama',
+        desc: 'Setiap senja dan perjalanan jadi saksi kita makin dewasa.',
+        image: '2022.jpg'
+      },
+      {
+        date: '2023 — Hari Kelulusan Kita',
+        title: 'Wisuda Bersama',
+        desc: 'Berjuang bareng dari awal kuliah sampai akhirnya wisuda bersama.',
+        image: '2023.jpg'
+      },
+      {
+        date: '2024 — Kencan di Aquarium',
+        title: 'Kencan Paling Berkesan',
+        desc: 'Salah satu kencan yang paling berkesan di tengah hiruk pikuk.',
+        image: '2024.jpg'
+      },
+      {
+        date: '2025 — Walau LDR',
+        title: 'Jarak Bukan Penghalang',
+        desc: 'Jarak boleh memisahkan kota, tapi nggak pernah mengurangi rasa.',
+        image: '2025.jpg'
+      },
+      {
+        date: '2026 — Tetap Kuat & Menatap Masa Depan',
+        title: 'Tujuh Tahun Bersama',
+        desc: 'Tujuh tahun bersama, terima kasih sudah selalu bertahan sampai sejauh ini. Sekarang kita masih pacaran menjalani LDR—semoga di tahun 2027 nanti, kita bisa segera menjadi suami istri dan menikah.',
+        image: '2026.jpg'
+      }
+    ];
+
+    // Data Surat "Open When..."
+    const openWhenLetters = [
+      {
+        label: 'Amplop 01',
+        title: 'Buka saat kangen',
+        paragraphs: [
+          'Kalau kamu buka amplop ini, berarti rasa kangennya lagi lumayan berat ya? Peluk virtual dulu yang erat.',
+          'Aku cuma mau bilang: di sini aku juga sering tiba-tiba senyum sendiri gara-gara keingat kamu. Coba lihat lagi foto kita dari 2019 sampai 2026 di atas, dan langsung kabari aku. Aku selalu siap luangin waktu buat dengar suaramu.'
+        ]
+      },
+      {
+        label: 'Amplop 02',
+        title: 'Buka saat lagi capek',
+        paragraphs: [
+          'Hari ini pasti banyak hal yang menguras tenaga dan pikiranmu. Nggak apa-apa kok kalau sekarang kamu merasa lelah—kamu sudah melakukan yang terbaik.',
+          'Jangan lupa minum air putih, istirahat yang cukup, dan jangan terlalu keras sama diri sendiri. Aku bangga banget sama kamu.'
+        ]
+      },
+      {
+        label: 'Amplop 03',
+        title: 'Buka saat butuh diingatkan',
+        paragraphs: [
+          'Barangkali hari ini kamu sempat ragu atau merasa sendiri: kamu itu berharga banget, dan kamu dicintai dengan tulus.',
+          'Jarak mungkin membatasi sentuhan kita hari ini, tapi tidak pernah mengurangi rasa sayang dan rencanaku buat masa depan kita nanti.'
+        ]
+      },
+      {
+        label: 'Amplop Spesial',
+        title: 'Buka hari ini (Anniversary)',
+        paragraphs: [
+          'Selamat anniversary, Sayang! Dari sekian banyak orang di dunia, aku bersyukur banget bisa ketemu kamu pas masuk kuliah 2018 dan jalan bareng sampai hari ini.',
+          'Semoga di bab berikutnya, jarak kita pelan-pelan makin dekat, doa-doa kita makin banyak yang terwujud, dan kita selalu bisa merayakan hal-hal kecil bersama dengan hati yang bahagia.'
+        ]
+      }
+    ];
+
+    // Data Kartu Flip "Alasan Aku Bersyukur"
+    const gratitudeCards = [
+      {front: 'Alasan #1', back: 'Kamu selalu sabar menghadapi sifatku yang kadang keras kepala atau sibuk.'},
+      {front: 'Alasan #2', back: 'Cerita-cerita randommu di tengah hari selalu jadi bagian favoritku.'},
+      {front: 'Alasan #3', back: 'Cara kamu tetap berusaha memberi kabar sekecil apa pun waktumu.'},
+      {front: 'Alasan #4', back: 'Kamu membuat LDR yang terkenal sulit ini terasa layak diperjuangkan.'},
+      {front: 'Alasan #5', back: 'Namamu yang muncul di layar HP selalu punya efek menenangkan buatku.'},
+      {front: 'Alasan #6', back: 'Karena dari 2019 sampai sekarang, kamu tetap memilih pulang padaku.'}
+    ];
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem('ldr_anniv_config_iqbal_vini');
+        return saved ? {...defaultConfig, ...JSON.parse(saved)} : {...defaultConfig};
+      } catch (e) {
+        return {...defaultConfig};
+      }
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem('ldr_anniv_config_iqbal_vini', JSON.stringify(config));
+      } catch (e) {
+        // Abaikan jika localStorage tidak tersedia
+      }
+    }
+
+    function applyConfigToDOM() {
+      document.querySelectorAll('.js-partner-name').forEach(el => el.textContent = config.partnerName);
+      document.querySelectorAll('.js-sender-name').forEach(el => el.textContent = config.senderName);
+      document.querySelectorAll('.js-sender-city').forEach(el => el.textContent = config.senderCity || config.senderName);
+      document.querySelectorAll('.js-partner-city').forEach(el => el.textContent = config.partnerCity || config.partnerName);
+
+      // Format tanggal Indonesia
+      const [y, m, d] = config.startDate.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const formatted = dateObj.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('display-start-date').textContent = formatted;
+      document.title = `Happy Anniversary, ${config.partnerName}`;
+    }
+
+    // Live Anniversary Counter
+    function updateCounter() {
+      const [y, m, d] = config.startDate.split('-').map(Number);
+      const start = new Date(y, m - 1, d, 0, 0, 0);
+      const now = new Date();
+
+      if (now < start) {
+        document.getElementById('cnt-years').textContent = '0';
+        document.getElementById('cnt-months').textContent = '0';
+        document.getElementById('cnt-days').textContent = '0';
+        document.getElementById('cnt-hours').textContent = '00';
+        document.getElementById('cnt-minutes').textContent = '00';
+        document.getElementById('cnt-seconds').textContent = '00';
+        return;
+      }
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      document.getElementById('cnt-years').textContent = years;
+      document.getElementById('cnt-months').textContent = months;
+      document.getElementById('cnt-days').textContent = days;
+      document.getElementById('cnt-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cnt-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cnt-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // Render Timeline 2018 - 2026 dengan fallback gambar elegan
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = timelineItems.map((item, idx) => {
+        const isEven = idx % 2 === 0;
+        const iconSvg = item.icon === 'heart'
+          ? `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`
+          : `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>`;
+        const photoMarkup = item.image ? `
+          <div class="timeline-photo-frame mb-4">
+            <img
+              src="${item.image}"
+              alt="${item.title} (${item.image})"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/F3ECE3/B56E61?text=${encodeURIComponent(item.image)}';"
+            />
+          </div>
+        ` : `
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-cream border border-blush text-terracotta mb-3">
+            ${iconSvg}
+          </div>
+        `;
+
+        return `
+          <div class="relative flex flex-col md:flex-row items-start md:items-center ${isEven ? 'md:flex-row-reverse' : ''}">
+            <!-- Titik timeline -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-terracotta ring-4 ring-cream z-10 mt-6 md:mt-0"></div>
+
+            <div class="w-full md:w-1/2 pl-12 md:pl-0 ${isEven ? 'md:pl-10' : 'md:pr-10 md:text-right'}">
+              <div class="bg-white/95 rounded-2xl p-5 sm:p-6 border border-blush/80 shadow-sm hover:shadow-md transition-shadow">
+                <span class="inline-block text-[11px] uppercase tracking-[0.18em] text-gold font-semibold mb-2">${item.date}</span>
+                ${photoMarkup}
+                <h3 class="font-serif text-2xl font-semibold text-espresso mb-2 leading-snug">${item.title}</h3>
+                <p class="text-sm text-muted leading-relaxed font-light">${item.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Flip Cards
+    function renderReasons() {
+      const grid = document.getElementById('reasons-grid');
+      grid.innerHTML = gratitudeCards.map((card) => `
+        <div class="flip-card h-44" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <!-- Depan -->
+            <div class="flip-card-front bg-white/90 border border-blush shadow-sm flex flex-col items-center justify-center p-6 text-center hover:border-terracotta/50 transition-colors">
+              <span class="text-rose text-xl mb-2">♥</span>
+              <h3 class="font-serif text-2xl font-semibold text-espresso">${card.front}</h3>
+              <span class="text-[11px] text-muted mt-2">Ketuk untuk membuka</span>
+            </div>
+            <!-- Belakang -->
+            <div class="flip-card-back bg-gradient-to-br from-terracotta to-rose text-white shadow-md flex items-center justify-center p-6 text-center">
+              <p class="text-sm sm:text-[15px] leading-relaxed font-light">${card.back}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Efek Confetti / Hati Lembut
+    function launchHearts(count = 36) {
+      const symbols = ['♥', '♡', '✦', '❀'];
+      const colors = ['#C98A82', '#B56E61', '#C49A6C', '#EBD3CF', '#D9A7A0'];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti-heart';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.top = '-24px';
+        el.style.fontSize = (14 + Math.random() * 18) + 'px';
+
+        const duration = 2.6 + Math.random() * 2.4;
+        const driftX = (Math.random() - 0.5) * 180 + 'px';
+        const fallY = (window.innerHeight + 60) + 'px';
+        const rot = (Math.random() - 0.5) * 360 + 'deg';
+
+        el.style.setProperty('--drift-x', driftX);
+        el.style.setProperty('--fall-y', fallY);
+        el.style.setProperty('--rot', rot);
+        el.style.animationDuration = duration + 's';
+        el.style.animationDelay = (Math.random() * 0.5) + 's';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), (duration + 0.8) * 1000);
+      }
+    }
+
+    // Tombol Buka Kejutan di Hero
+    document.getElementById('btn-surprise').addEventListener('click', () => {
+      launchHearts(45);
+      const audio = document.getElementById('bg-music');
+      if (audio) audio.play().catch(() => { });
+      const target = document.getElementById('counter-section');
+      setTimeout(() => {
+        target.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 450);
+    });
+
+    document.addEventListener('pointerdown', () => {
+      const audio = document.getElementById('bg-music');
+      if (audio && audio.paused) {
+        audio.play().catch(() => { });
+      }
+    }, {once: true});
+
+    // Modal Surat Open When
+    function openLetter(index) {
+      const letter = openWhenLetters[index];
+      document.getElementById('modal-label').textContent = letter.label;
+      document.getElementById('modal-title').textContent = letter.title;
+      document.getElementById('modal-body').innerHTML = letter.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('letter-modal').classList.add('active');
+      if (index === 3) launchHearts(24);
+    }
+
+    function closeLetterModal() {
+      document.getElementById('letter-modal').classList.remove('active');
+    }
+
+    // Klaim Voucher Kencan
+    function claimVoucher() {
+      const btn = document.getElementById('btn-claim-voucher');
+      const msg = document.getElementById('voucher-claimed-msg');
+      btn.textContent = 'Sudah Diklaim ✓';
+      btn.disabled = true;
+      btn.classList.remove('bg-espresso', 'hover:bg-terracotta');
+      btn.classList.add('bg-gold', 'cursor-default');
+      msg.classList.remove('hidden');
+      launchHearts(28);
+    }
+
+    // Modal Edit Data
+    function openEditModal() {
+      document.getElementById('input-partner-name').value = config.partnerName;
+      document.getElementById('input-sender-name').value = config.senderName;
+      document.getElementById('input-sender-city').value = config.senderCity;
+      document.getElementById('input-partner-city').value = config.partnerCity;
+      document.getElementById('input-start-date').value = config.startDate;
+      document.getElementById('edit-modal').classList.add('active');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.remove('active');
+    }
+
+    document.getElementById('edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      config.partnerName = document.getElementById('input-partner-name').value.trim() || 'Vini';
+      config.senderName = document.getElementById('input-sender-name').value.trim() || 'Iqbal';
+      config.senderCity = document.getElementById('input-sender-city').value.trim() || config.senderName;
+      config.partnerCity = document.getElementById('input-partner-city').value.trim() || config.partnerName;
+      config.startDate = document.getElementById('input-start-date').value || defaultConfig.startDate;
+
+      saveConfig();
+      applyConfigToDOM();
+      updateCounter();
+      closeEditModal();
+      launchHearts(18);
+    });
+
+    // Scroll Reveal Observer
+    function initRevealObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {threshold: 0.12});
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      applyConfigToDOM();
+      renderTimeline();
+      renderReasons();
+      updateCounter();
+      setInterval(updateCounter, 1000);
+      initRevealObserver();
+    });
+  </script>
+</body>
+
+</html>
